@@ -1,0 +1,4 @@
+**
+!requirements-serve.txt
+!sitesafety/*.py
+!service/*.py

@@ -1,0 +1,11 @@
+{
+ "images": 200,
+ "threshold": 0.4,
+ "box_tolerance_px": 1.0,
+ "score_tolerance": 0.01,
+ "max_box_diff_px": 0.0078125,
+ "max_score_diff": 0.00016626715660095215,
+ "images_with_other_verdicts": 0,
+ "failed_images": {},
+ "passed": true
+}

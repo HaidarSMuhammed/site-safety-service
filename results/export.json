@@ -1,0 +1,73 @@
+{
+ "images": 200,
+ "threshold": 0.4,
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "cores": 4,
+  "threads": 4
+ },
+ "note": "file_mb of pytorch is the saved weights file, which training stored in float16",
+ "variants": {
+  "pytorch": {
+   "file_mb": 40.310528,
+   "latency_p50_ms": 656.8321825000112,
+   "latency_p95_ms": 723.4993825000116,
+   "map": 0.5934510231018066,
+   "map50": 0.8058878779411316,
+   "map_small": 0.1634840965270996,
+   "map_large": 0.7559950947761536,
+   "helmet_precision": 0.8313253012048193,
+   "helmet_recall": 0.7796610169491526,
+   "helmet_missing": 177,
+   "vest_precision": 0.8761061946902655,
+   "vest_recall": 0.7734375,
+   "vest_missing": 128
+  },
+  "onnx_fp32": {
+   "file_mb": 80.732845,
+   "latency_p50_ms": 508.89969249999467,
+   "latency_p95_ms": 551.8399919999239,
+   "map": 0.5934509038925171,
+   "map50": 0.8058861494064331,
+   "map_small": 0.1634840965270996,
+   "map_large": 0.7559950947761536,
+   "helmet_precision": 0.8313253012048193,
+   "helmet_recall": 0.7796610169491526,
+   "helmet_missing": 177,
+   "vest_precision": 0.8761061946902655,
+   "vest_recall": 0.7734375,
+   "vest_missing": 128
+  },
+  "int8_dynamic": {
+   "file_mb": 67.958748,
+   "latency_p50_ms": 483.236622500101,
+   "latency_p95_ms": 551.3113423999866,
+   "map": 0.5759863257408142,
+   "map50": 0.78071528673172,
+   "map_small": 0.10090336948633194,
+   "map_large": 0.7477077841758728,
+   "helmet_precision": 0.85,
+   "helmet_recall": 0.672316384180791,
+   "helmet_missing": 177,
+   "vest_precision": 0.8571428571428571,
+   "vest_recall": 0.703125,
+   "vest_missing": 128
+  },
+  "int8_static": {
+   "file_mb": 34.867991,
+   "latency_p50_ms": 586.2193889998935,
+   "latency_p95_ms": 628.2601039499923,
+   "map": 0.5566436052322388,
+   "map50": 0.77979576587677,
+   "map_small": 0.1345742642879486,
+   "map_large": 0.7206812500953674,
+   "helmet_precision": 0.8278145695364238,
+   "helmet_recall": 0.7062146892655368,
+   "helmet_missing": 177,
+   "vest_precision": 0.9090909090909091,
+   "vest_recall": 0.703125,
+   "vest_missing": 128
+  }
+ },
+ "failed_quantisations": {}
+}

@@ -1,0 +1,641 @@
+{
+ "reference_images": 150,
+ "test_images": 200,
+ "window": 50,
+ "trials": 500,
+ "alpha": 0.01,
+ "min_effect": 0.3,
+ "model": "b757e6393f24f9f98ee8adf3a0486457918e365e9745f352e08f037265df24ac",
+ "labels_needed": {
+  "monitor_signals": false,
+  "quality_numbers": true
+ },
+ "undisturbed": {
+  "alarm_rate": 0.002,
+  "per_signal": {
+   "brightness": 0.0,
+   "contrast": 0.0,
+   "sharpness": 0.0,
+   "detections": 0.002,
+   "confidence": 0.0
+  },
+  "quality": {
+   "map": 0.5934509038925171,
+   "map50": 0.8058861494064331,
+   "map_small": 0.1634840965270996,
+   "map_large": 0.7559950947761536,
+   "helmet_precision": 0.8313253012048193,
+   "helmet_recall": 0.7796610169491526,
+   "helmet_missing": 177,
+   "vest_precision": 0.8761061946902655,
+   "vest_recall": 0.7734375,
+   "vest_missing": 128
+  }
+ },
+ "undisturbed_against_dev_images": {
+  "reference_images": 100,
+  "alarm_rate": 0.0,
+  "per_signal": {
+   "brightness": 0.0,
+   "contrast": 0.0,
+   "sharpness": 0.0,
+   "detections": 0.0,
+   "confidence": 0.0
+  }
+ },
+ "conditions": [
+  {
+   "change": "dusk",
+   "strength": 1,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 1.0,
+    "contrast": 1.0,
+    "sharpness": 0.872,
+    "detections": 0.002,
+    "confidence": 0.0
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.008,
+    "0.2": 0.052,
+    "0.3": 0.324,
+    "0.5": 0.996
+   },
+   "quality": {
+    "map": 0.5865277051925659,
+    "map50": 0.8002171516418457,
+    "map_small": 0.15879474580287933,
+    "map_large": 0.7487797141075134,
+    "helmet_precision": 0.8253012048192772,
+    "helmet_recall": 0.7740112994350282,
+    "helmet_missing": 177,
+    "vest_precision": 0.868421052631579,
+    "vest_recall": 0.7734375,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.005668997764587402,
+    "helmet_recall": 0.005649717514124353,
+    "helmet_precision": 0.0060240963855421326,
+    "vest_recall": 0.0,
+    "vest_precision": 0.007685142058686534
+   },
+   "quality_lost": false
+  },
+  {
+   "change": "dusk",
+   "strength": 2,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 1.0,
+    "contrast": 1.0,
+    "sharpness": 1.0,
+    "detections": 0.002,
+    "confidence": 0.004
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.014,
+    "0.2": 0.124,
+    "0.3": 0.74,
+    "0.5": 1.0
+   },
+   "quality": {
+    "map": 0.5646042227745056,
+    "map50": 0.7780469059944153,
+    "map_small": 0.1483924239873886,
+    "map_large": 0.7205110192298889,
+    "helmet_precision": 0.7988505747126436,
+    "helmet_recall": 0.7853107344632768,
+    "helmet_missing": 177,
+    "vest_precision": 0.847457627118644,
+    "vest_recall": 0.78125,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.027839243412017822,
+    "helmet_recall": -0.005649717514124242,
+    "helmet_precision": 0.03247472649217564,
+    "vest_recall": -0.0078125,
+    "vest_precision": 0.028648567571621486
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "dusk",
+   "strength": 3,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 1.0,
+    "contrast": 1.0,
+    "sharpness": 1.0,
+    "detections": 0.002,
+    "confidence": 0.096
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.016,
+    "0.2": 0.158,
+    "0.3": 0.864,
+    "0.5": 1.0
+   },
+   "quality": {
+    "map": 0.516039252281189,
+    "map50": 0.7397927045822144,
+    "map_small": 0.12874548137187958,
+    "map_large": 0.6702766418457031,
+    "helmet_precision": 0.7572254335260116,
+    "helmet_recall": 0.7401129943502824,
+    "helmet_missing": 177,
+    "vest_precision": 0.776,
+    "vest_recall": 0.7578125,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.06609344482421875,
+    "helmet_recall": 0.039548022598870136,
+    "helmet_precision": 0.07409986767880772,
+    "vest_recall": 0.015625,
+    "vest_precision": 0.1001061946902655
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "fog",
+   "strength": 1,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.996,
+    "contrast": 1.0,
+    "sharpness": 0.808,
+    "detections": 0.004,
+    "confidence": 0.0
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.006,
+    "0.2": 0.034,
+    "0.3": 0.072,
+    "0.5": 0.504
+   },
+   "quality": {
+    "map": 0.5894821286201477,
+    "map50": 0.7998756766319275,
+    "map_small": 0.16399748623371124,
+    "map_large": 0.747699499130249,
+    "helmet_precision": 0.8214285714285714,
+    "helmet_recall": 0.7796610169491526,
+    "helmet_missing": 177,
+    "vest_precision": 0.8648648648648649,
+    "vest_recall": 0.75,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.006010472774505615,
+    "helmet_recall": 0.0,
+    "helmet_precision": 0.009896729776247892,
+    "vest_recall": 0.0234375,
+    "vest_precision": 0.011241329825400603
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "fog",
+   "strength": 2,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 1.0,
+    "contrast": 1.0,
+    "sharpness": 1.0,
+    "detections": 0.002,
+    "confidence": 0.0
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.016,
+    "0.2": 0.098,
+    "0.3": 0.504,
+    "0.5": 1.0
+   },
+   "quality": {
+    "map": 0.5799736380577087,
+    "map50": 0.7969557046890259,
+    "map_small": 0.16388991475105286,
+    "map_large": 0.745866596698761,
+    "helmet_precision": 0.8571428571428571,
+    "helmet_recall": 0.7796610169491526,
+    "helmet_missing": 177,
+    "vest_precision": 0.8596491228070176,
+    "vest_recall": 0.765625,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.008930444717407227,
+    "helmet_recall": 0.0,
+    "helmet_precision": -0.025817555938037806,
+    "vest_recall": 0.0078125,
+    "vest_precision": 0.016457071883247965
+   },
+   "quality_lost": false
+  },
+  {
+   "change": "fog",
+   "strength": 3,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 1.0,
+    "contrast": 1.0,
+    "sharpness": 1.0,
+    "detections": 0.002,
+    "confidence": 0.008
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.018,
+    "0.2": 0.136,
+    "0.3": 0.77,
+    "0.5": 1.0
+   },
+   "quality": {
+    "map": 0.5561413764953613,
+    "map50": 0.772808313369751,
+    "map_small": 0.1508864015340805,
+    "map_large": 0.7121031880378723,
+    "helmet_precision": 0.8291139240506329,
+    "helmet_recall": 0.7401129943502824,
+    "helmet_missing": 177,
+    "vest_precision": 0.8151260504201681,
+    "vest_recall": 0.7578125,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.03307783603668213,
+    "helmet_recall": 0.039548022598870136,
+    "helmet_precision": 0.0022113771541864002,
+    "vest_recall": 0.015625,
+    "vest_precision": 0.06098014427009746
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "blur",
+   "strength": 1,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.002,
+    "contrast": 0.004,
+    "sharpness": 1.0,
+    "detections": 0.002,
+    "confidence": 0.0
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.004,
+    "0.2": 0.054,
+    "0.3": 0.486,
+    "0.5": 0.998
+   },
+   "quality": {
+    "map": 0.5541679859161377,
+    "map50": 0.7756067514419556,
+    "map_small": 0.12312735617160797,
+    "map_large": 0.708721399307251,
+    "helmet_precision": 0.8431372549019608,
+    "helmet_recall": 0.7288135593220338,
+    "helmet_missing": 177,
+    "vest_precision": 0.8448275862068966,
+    "vest_recall": 0.765625,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.03027939796447754,
+    "helmet_recall": 0.05084745762711873,
+    "helmet_precision": -0.011811953697141497,
+    "vest_recall": 0.0078125,
+    "vest_precision": 0.03127860848336894
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "blur",
+   "strength": 2,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.0,
+    "contrast": 0.034,
+    "sharpness": 1.0,
+    "detections": 0.002,
+    "confidence": 0.726
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.004,
+    "0.2": 0.052,
+    "0.3": 0.512,
+    "0.5": 0.998
+   },
+   "quality": {
+    "map": 0.4666944742202759,
+    "map50": 0.7011486887931824,
+    "map_small": 0.062442731112241745,
+    "map_large": 0.6349325180053711,
+    "helmet_precision": 0.8538461538461538,
+    "helmet_recall": 0.6271186440677966,
+    "helmet_missing": 177,
+    "vest_precision": 0.8712871287128713,
+    "vest_recall": 0.6875,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.10473746061325073,
+    "helmet_recall": 0.15254237288135597,
+    "helmet_precision": -0.02252085264133452,
+    "vest_recall": 0.0859375,
+    "vest_precision": 0.004819065977394232
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "blur",
+   "strength": 3,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.0,
+    "contrast": 0.304,
+    "sharpness": 1.0,
+    "detections": 0.86,
+    "confidence": 1.0
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.004,
+    "0.2": 0.072,
+    "0.3": 0.58,
+    "0.5": 1.0
+   },
+   "quality": {
+    "map": 0.2709903419017792,
+    "map50": 0.456045538187027,
+    "map_small": 0.008835650980472565,
+    "map_large": 0.41174328327178955,
+    "helmet_precision": 0.6517857142857143,
+    "helmet_recall": 0.4124293785310734,
+    "helmet_missing": 177,
+    "vest_precision": 0.7448979591836735,
+    "vest_recall": 0.5703125,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.34984061121940613,
+    "helmet_recall": 0.36723163841807915,
+    "helmet_precision": 0.179539586919105,
+    "vest_recall": 0.203125,
+    "vest_precision": 0.131208235506592
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "low_resolution",
+   "strength": 1,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.0,
+    "contrast": 0.01,
+    "sharpness": 1.0,
+    "detections": 0.002,
+    "confidence": 0.03
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.004,
+    "0.2": 0.054,
+    "0.3": 0.508,
+    "0.5": 0.998
+   },
+   "quality": {
+    "map": 0.5381131172180176,
+    "map50": 0.7605977058410645,
+    "map_small": 0.10550902783870697,
+    "map_large": 0.6932879686355591,
+    "helmet_precision": 0.8767123287671232,
+    "helmet_recall": 0.7231638418079096,
+    "helmet_missing": 177,
+    "vest_precision": 0.8571428571428571,
+    "vest_recall": 0.75,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.04528844356536865,
+    "helmet_recall": 0.05649717514124297,
+    "helmet_precision": -0.04538702756230395,
+    "vest_recall": 0.0234375,
+    "vest_precision": 0.01896333754740842
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "low_resolution",
+   "strength": 2,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.0,
+    "contrast": 0.024,
+    "sharpness": 1.0,
+    "detections": 0.002,
+    "confidence": 0.614
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.006,
+    "0.2": 0.054,
+    "0.3": 0.512,
+    "0.5": 0.998
+   },
+   "quality": {
+    "map": 0.48165053129196167,
+    "map50": 0.7137826085090637,
+    "map_small": 0.07084912061691284,
+    "map_large": 0.6489616632461548,
+    "helmet_precision": 0.8692307692307693,
+    "helmet_recall": 0.6384180790960452,
+    "helmet_missing": 177,
+    "vest_precision": 0.8518518518518519,
+    "vest_recall": 0.71875,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.09210354089736938,
+    "helmet_recall": 0.14124293785310738,
+    "helmet_precision": -0.03790546802594996,
+    "vest_recall": 0.0546875,
+    "vest_precision": 0.024254342838413656
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "low_resolution",
+   "strength": 3,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.0,
+    "contrast": 0.086,
+    "sharpness": 1.0,
+    "detections": 0.222,
+    "confidence": 1.0
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.004,
+    "0.2": 0.056,
+    "0.3": 0.534,
+    "0.5": 1.0
+   },
+   "quality": {
+    "map": 0.3711344599723816,
+    "map50": 0.5850042104721069,
+    "map_small": 0.025190306827425957,
+    "map_large": 0.5290499329566956,
+    "helmet_precision": 0.8598130841121495,
+    "helmet_recall": 0.519774011299435,
+    "helmet_missing": 177,
+    "vest_precision": 0.851063829787234,
+    "vest_recall": 0.625,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.22088193893432617,
+    "helmet_recall": 0.25988700564971756,
+    "helmet_precision": -0.028487782907330228,
+    "vest_recall": 0.1484375,
+    "vest_precision": 0.025042364903031467
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "noise",
+   "strength": 1,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.0,
+    "contrast": 0.0,
+    "sharpness": 1.0,
+    "detections": 0.002,
+    "confidence": 0.004
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.004,
+    "0.2": 0.026,
+    "0.3": 0.176,
+    "0.5": 0.904
+   },
+   "quality": {
+    "map": 0.5661324858665466,
+    "map50": 0.7890704274177551,
+    "map_small": 0.1527121365070343,
+    "map_large": 0.7295978665351868,
+    "helmet_precision": 0.8242424242424242,
+    "helmet_recall": 0.768361581920904,
+    "helmet_missing": 177,
+    "vest_precision": 0.875,
+    "vest_recall": 0.8203125,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.01681572198867798,
+    "helmet_recall": 0.011299435028248594,
+    "helmet_precision": 0.007082876962395068,
+    "vest_recall": -0.046875,
+    "vest_precision": 0.0011061946902655162
+   },
+   "quality_lost": false
+  },
+  {
+   "change": "noise",
+   "strength": 2,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.0,
+    "contrast": 0.002,
+    "sharpness": 1.0,
+    "detections": 0.004,
+    "confidence": 0.174
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.006,
+    "0.2": 0.058,
+    "0.3": 0.434,
+    "0.5": 1.0
+   },
+   "quality": {
+    "map": 0.5153080224990845,
+    "map50": 0.7486868500709534,
+    "map_small": 0.1252722144126892,
+    "map_large": 0.6694731116294861,
+    "helmet_precision": 0.7804878048780488,
+    "helmet_recall": 0.7231638418079096,
+    "helmet_missing": 177,
+    "vest_precision": 0.8715596330275229,
+    "vest_recall": 0.7421875,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.057199299335479736,
+    "helmet_recall": 0.05649717514124297,
+    "helmet_precision": 0.05083749632677048,
+    "vest_recall": 0.03125,
+    "vest_precision": 0.0045465616627425876
+   },
+   "quality_lost": true
+  },
+  {
+   "change": "noise",
+   "strength": 3,
+   "alarm_rate": 1.0,
+   "per_signal": {
+    "brightness": 0.0,
+    "contrast": 0.006,
+    "sharpness": 1.0,
+    "detections": 0.006,
+    "confidence": 0.996
+   },
+   "alarm_rate_by_share": {
+    "0.1": 0.008,
+    "0.2": 0.06,
+    "0.3": 0.496,
+    "0.5": 1.0
+   },
+   "quality": {
+    "map": 0.38775384426116943,
+    "map50": 0.6092821359634399,
+    "map_small": 0.08675780147314072,
+    "map_large": 0.512688934803009,
+    "helmet_precision": 0.7168674698795181,
+    "helmet_recall": 0.672316384180791,
+    "helmet_missing": 177,
+    "vest_precision": 0.8737864077669902,
+    "vest_recall": 0.703125,
+    "vest_missing": 128
+   },
+   "quality_drop": {
+    "map50": 0.19660401344299316,
+    "helmet_recall": 0.10734463276836159,
+    "helmet_precision": 0.11445783132530118,
+    "vest_recall": 0.0703125,
+    "vest_precision": 0.00231978692327528
+   },
+   "quality_lost": true
+  }
+ ],
+ "quality_loss_margin": 0.02,
+ "first_strength": {
+  "dusk": {
+   "alarm_in_80_percent_of_windows": 1,
+   "quality_lost": 2
+  },
+  "fog": {
+   "alarm_in_80_percent_of_windows": 1,
+   "quality_lost": 1
+  },
+  "blur": {
+   "alarm_in_80_percent_of_windows": 1,
+   "quality_lost": 1
+  },
+  "low_resolution": {
+   "alarm_in_80_percent_of_windows": 1,
+   "quality_lost": 1
+  },
+  "noise": {
+   "alarm_in_80_percent_of_windows": 1,
+   "quality_lost": 2
+  }
+ }
+}

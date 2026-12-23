@@ -1,0 +1,13 @@
+data/
+weights/
+mlruns/
+deploy/
+results/quick/
+results/export/
+quick/
+*.db
+*.onnx
+*.log
+__pycache__/
+.pytest_cache/
+.ruff_cache/

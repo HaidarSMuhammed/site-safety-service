@@ -1,0 +1,39 @@
+{
+ "images": "data/construction-ppe/images/val",
+ "cores": 4,
+ "note": "client and service shared one machine",
+ "levels": [
+  {
+   "clients": 1,
+   "requests": 80,
+   "errors": 0,
+   "requests_per_second": 1.644361865868661,
+   "p50_ms": 603.7344620003751,
+   "p95_ms": 652.6837622499442
+  },
+  {
+   "clients": 2,
+   "requests": 80,
+   "errors": 0,
+   "requests_per_second": 1.6557236340167416,
+   "p50_ms": 1200.4599264996614,
+   "p95_ms": 1313.8192389499181
+  },
+  {
+   "clients": 4,
+   "requests": 80,
+   "errors": 0,
+   "requests_per_second": 1.8562632259158203,
+   "p50_ms": 2163.731391499823,
+   "p95_ms": 2482.3354171493065
+  },
+  {
+   "clients": 8,
+   "requests": 80,
+   "errors": 0,
+   "requests_per_second": 1.8979691079399343,
+   "p50_ms": 4175.805357500394,
+   "p95_ms": 4609.584371750452
+  }
+ ]
+}

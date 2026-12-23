@@ -1,0 +1,205 @@
+[
+ {
+  "time": "2026-12-23T14:00:31+00:00",
+  "action": "register",
+  "version": "1",
+  "sha256": "b757e6393f24f9f98ee8adf3a0486457918e365e9745f352e08f037265df24ac",
+  "metrics": {
+   "latency_p50_ms": 507.2623040000508,
+   "latency_p95_ms": 586.4111359001298,
+   "map": 0.5934509038925171,
+   "map50": 0.8058861494064331,
+   "map_small": 0.1634840965270996,
+   "map_large": 0.7559950947761536,
+   "helmet_precision": 0.8313253012048193,
+   "helmet_recall": 0.7796610169491526,
+   "helmet_missing": 177,
+   "vest_precision": 0.8761061946902655,
+   "vest_recall": 0.7734375,
+   "vest_missing": 128
+  },
+  "images": 200,
+  "threshold": 0.4
+ },
+ {
+  "time": "2026-12-23T14:00:31+00:00",
+  "action": "promote",
+  "version": "1",
+  "against": null,
+  "passed": true,
+  "reasons": [],
+  "rules": {
+   "min_test_images": 200,
+   "floors": {
+    "helmet_recall": 0.7,
+    "vest_recall": 0.65,
+    "map50": 0.7
+   },
+   "max_drop": {
+    "helmet_recall": 0.02,
+    "vest_recall": 0.02,
+    "helmet_precision": 0.05,
+    "vest_precision": 0.05,
+    "map50": 0.01
+   },
+   "max_latency_p95_ms": 1500
+  }
+ },
+ {
+  "time": "2026-12-23T14:03:02+00:00",
+  "action": "register",
+  "version": "2",
+  "sha256": "a3db8927f0dbf221c175b47e95efcdd274e0cd049ffd51893f51ad6f98247aeb",
+  "metrics": {
+   "latency_p50_ms": 479.39002850012,
+   "latency_p95_ms": 486.3128438499757,
+   "map": 0.5759863257408142,
+   "map50": 0.78071528673172,
+   "map_small": 0.10090336948633194,
+   "map_large": 0.7477077841758728,
+   "helmet_precision": 0.85,
+   "helmet_recall": 0.672316384180791,
+   "helmet_missing": 177,
+   "vest_precision": 0.8571428571428571,
+   "vest_recall": 0.703125,
+   "vest_missing": 128
+  },
+  "images": 200,
+  "threshold": 0.4
+ },
+ {
+  "time": "2026-12-23T14:03:02+00:00",
+  "action": "promote",
+  "version": "2",
+  "against": "1",
+  "passed": false,
+  "reasons": [
+   "helmet_recall 0.672 is below the floor 0.7",
+   "helmet_recall dropped by 0.107 (0.780 -> 0.672), allowed 0.02",
+   "vest_recall dropped by 0.070 (0.773 -> 0.703), allowed 0.02",
+   "map50 dropped by 0.025 (0.806 -> 0.781), allowed 0.01"
+  ],
+  "rules": {
+   "min_test_images": 200,
+   "floors": {
+    "helmet_recall": 0.7,
+    "vest_recall": 0.65,
+    "map50": 0.7
+   },
+   "max_drop": {
+    "helmet_recall": 0.02,
+    "vest_recall": 0.02,
+    "helmet_precision": 0.05,
+    "vest_precision": 0.05,
+    "map50": 0.01
+   },
+   "max_latency_p95_ms": 1500
+  }
+ },
+ {
+  "time": "2026-12-23T14:05:58+00:00",
+  "action": "register",
+  "version": "3",
+  "sha256": "a85656d571379426595e1bee4abba3c7e83a2a44338bc2818198fd9aa9b49bf4",
+  "metrics": {
+   "latency_p50_ms": 583.2287919999999,
+   "latency_p95_ms": 644.3961654500981,
+   "map": 0.5566436052322388,
+   "map50": 0.77979576587677,
+   "map_small": 0.1345742642879486,
+   "map_large": 0.7206812500953674,
+   "helmet_precision": 0.8278145695364238,
+   "helmet_recall": 0.7062146892655368,
+   "helmet_missing": 177,
+   "vest_precision": 0.9090909090909091,
+   "vest_recall": 0.703125,
+   "vest_missing": 128
+  },
+  "images": 200,
+  "threshold": 0.4
+ },
+ {
+  "time": "2026-12-23T14:05:58+00:00",
+  "action": "promote",
+  "version": "3",
+  "against": "1",
+  "passed": false,
+  "reasons": [
+   "helmet_recall dropped by 0.073 (0.780 -> 0.706), allowed 0.02",
+   "vest_recall dropped by 0.070 (0.773 -> 0.703), allowed 0.02",
+   "map50 dropped by 0.026 (0.806 -> 0.780), allowed 0.01"
+  ],
+  "rules": {
+   "min_test_images": 200,
+   "floors": {
+    "helmet_recall": 0.7,
+    "vest_recall": 0.65,
+    "map50": 0.7
+   },
+   "max_drop": {
+    "helmet_recall": 0.02,
+    "vest_recall": 0.02,
+    "helmet_precision": 0.05,
+    "vest_precision": 0.05,
+    "map50": 0.01
+   },
+   "max_latency_p95_ms": 1500
+  }
+ },
+ {
+  "time": "2026-12-23T14:08:34+00:00",
+  "action": "register",
+  "version": "4",
+  "sha256": "b757e6393f24f9f98ee8adf3a0486457918e365e9745f352e08f037265df24ac",
+  "metrics": {
+   "latency_p50_ms": 505.9990370000378,
+   "latency_p95_ms": 514.775949400007,
+   "map": 0.5934509038925171,
+   "map50": 0.8058861494064331,
+   "map_small": 0.1634840965270996,
+   "map_large": 0.7559950947761536,
+   "helmet_precision": 0.9897959183673469,
+   "helmet_recall": 0.5480225988700564,
+   "helmet_missing": 177,
+   "vest_precision": 0.9743589743589743,
+   "vest_recall": 0.59375,
+   "vest_missing": 128
+  },
+  "images": 200,
+  "threshold": 0.7
+ },
+ {
+  "time": "2026-12-23T14:08:35+00:00",
+  "action": "promote",
+  "version": "4",
+  "against": "1",
+  "passed": false,
+  "reasons": [
+   "helmet_recall 0.548 is below the floor 0.7",
+   "vest_recall 0.594 is below the floor 0.65",
+   "helmet_recall dropped by 0.232 (0.780 -> 0.548), allowed 0.02",
+   "vest_recall dropped by 0.180 (0.773 -> 0.594), allowed 0.02"
+  ],
+  "rules": {
+   "min_test_images": 200,
+   "floors": {
+    "helmet_recall": 0.7,
+    "vest_recall": 0.65,
+    "map50": 0.7
+   },
+   "max_drop": {
+    "helmet_recall": 0.02,
+    "vest_recall": 0.02,
+    "helmet_precision": 0.05,
+    "vest_precision": 0.05,
+    "map50": 0.01
+   },
+   "max_latency_p95_ms": 1500
+  }
+ },
+ {
+  "time": "2026-12-23T14:08:45+00:00",
+  "action": "deploy",
+  "version": "1"
+ }
+]

@@ -1,0 +1,6 @@
+{
+ "min_test_images": 1,
+ "floors": {},
+ "max_drop": {"helmet_recall": 0.02, "vest_recall": 0.02, "map50": 0.01},
+ "max_latency_p95_ms": 60000
+}
