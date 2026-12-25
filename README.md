@@ -122,7 +122,7 @@ Uploads are limited to JPEG, PNG and WebP, 10 MB and 40 million pixels. The log 
 
 ### Container, monitoring stack and CI
 
-**The Docker image, Docker Compose with Prometheus and Grafana, and the GitHub Actions workflow have not been run yet.** They are written and included, and should be read as untested.
+The GitHub Actions workflow passes: it runs the lint and the tests, builds the Docker image, starts the container and sends it one image. That smoke test uses a tiny random model, so the trained detector has not been run inside the container. **Docker Compose with Prometheus and Grafana has not been run yet** and should be read as untested.
 
 - `Dockerfile`: two stages, ONNX Runtime without PyTorch, a non-root user and a health check. The model is mounted, not baked in.
 - `docker-compose.yml`: the service, Prometheus and Grafana with a provisioned dashboard, bound to the local machine.
