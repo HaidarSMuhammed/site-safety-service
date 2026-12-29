@@ -1,9 +1,9 @@
-# Run `make deploy` first: the service mounts deploy/champion. All ports are bound to this machine only.
+# Run `make deploy` first: the service mounts deploy/ and reads the version named in deploy/current. All ports are bound to this machine only.
 services:
   service:
     build: .
     volumes:
-      - ./deploy/champion:/models:ro
+      - ./deploy:/models:ro
     ports: ["127.0.0.1:8000:8000"]
     restart: unless-stopped
   prometheus:

@@ -128,4 +128,4 @@ def from_env():
     for handler in handlers:
         log.addHandler(handler)
     log.setLevel(logging.INFO)
-    return create_app(os.environ.get("MODEL_DIR", "deploy/champion"), int(os.environ.get("DRIFT_WINDOW", "50")))
+    return create_app(os.environ.get("MODEL_DIR", "deploy"), int(os.environ.get("DRIFT_WINDOW", "50")))

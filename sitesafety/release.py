@@ -1,9 +1,12 @@
-"""A model folder: model.onnx (or PyTorch weights) plus optional release.json and drift_reference.json."""
+"""A model folder: model.onnx (or PyTorch weights) plus optional release.json and drift_reference.json.
+
+A deployment folder holds several of them and a file `current` that names the live one (see deploy.py)."""
 import hashlib
 import json
 import os
 from pathlib import Path
 
+CURRENT = "current"
 THRESHOLD = 0.4   # chosen on development images when the detector was trained
 
 
@@ -38,6 +41,8 @@ def write_json(path, value):
 def open_release(folder):
     """(model path, info, drift reference). Refuses a model file that differs from the one that was released."""
     folder = Path(folder)
+    if (folder / CURRENT).exists():
+        folder = folder / "versions" / (folder / CURRENT).read_text().strip()
     model = folder / "model.onnx" if (folder / "model.onnx").exists() else folder
     weights = model if model.is_file() else folder / "model.safetensors"
     if not weights.exists():

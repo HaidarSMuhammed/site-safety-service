@@ -63,6 +63,18 @@ These thresholds were chosen for this project. **They are not a safety standard.
 
 Rollback gives the alias back to the version that the champion replaced. It is covered by unit tests; in the recorded run it was refused, correctly, because there was no earlier champion.
 
+### Deployment
+
+Every version gets its own folder, and a small file names the live one:
+
+    deploy/versions/1/    model.onnx, release.json, drift_reference.json
+    deploy/versions/2/
+    deploy/current        "2"
+
+`make deploy` copies the champion into a staging folder, compares it with the hash in the registry, moves it to its version folder and only then replaces `current`. Replacing one file is a single step for the file system, so the service finds the old version or the new one, never a half-copied model. The tests kill the deploying process during the download, before the check, before the move and before the switch; the old version still loads each time. Power loss was not tested.
+
+Rollback uses the version that is still on disk, after checking its hash again. Old versions are not deleted automatically, and each one takes about 81 MB. `current` is a file and not a symbolic link because links need extra rights on Windows.
+
 ### Drift monitor
 
 The service cannot know its own accuracy, because new images have no labels. The monitor therefore compares a window of 50 requests with reference images in five label-free signals: brightness, contrast, sharpness, number of detections and mean confidence. A signal drifts if a Kolmogorov-Smirnov test is significant after Holm correction (p < 0.01) and Cliff's delta is at least 0.3.
@@ -137,7 +149,7 @@ The weights are not in this repository. Train them with [site-safety-vision](htt
     make quick           # the whole path on 20 images
     make export          # downloads the data (648 MB); ONNX, parity, quantisation
     make release         # evaluate, register and gate the four candidates
-    make deploy          # write the champion to deploy/champion
+    make deploy          # check the champion and make it the live version in deploy/
     make monitor         # measure the drift monitor
     make load            # load test
     make serve           # run the service on port 8000

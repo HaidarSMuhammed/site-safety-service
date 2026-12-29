@@ -94,8 +94,8 @@ class Registry:
         self._log("rollback", version=previous, against=str(current))
         return previous
 
-    def deploy(self, target="deploy/champion"):
-        """Write the champion to the folder the service mounts. Restart the service to load it."""
+    def deploy(self, target="deploy"):
+        """Make the champion the live version in the folder the service mounts. Restart the service to load it."""
         version = self.champion()
         if version is None:
             raise ValueError("there is no champion to deploy")

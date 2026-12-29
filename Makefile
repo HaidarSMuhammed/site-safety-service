@@ -1,6 +1,6 @@
 # Every step is one command. Recipes use tabs.
 PY ?= python
-MODEL_DIR ?= deploy/champion
+MODEL_DIR ?= deploy
 
 .PHONY: install test lint quick export release deploy rollback status monitor drift-check serve load visuals up down image
 
@@ -37,9 +37,9 @@ load:
 quick:
 	$(PY) export.py --limit 20 --out results/quick
 	$(PY) registry.py --home quick --out results/quick --rules gate.quick.json evaluate --model results/quick/export/fp32/model.onnx --limit 20 --promote
-	$(PY) registry.py --home quick --out results/quick deploy --target quick/champion
-	$(PY) monitor.py evaluate --model-dir quick/champion --out results/quick --limit 20 --trials 100
-	$(PY) loadtest.py --spawn quick/champion --out results/quick --limit 16
+	$(PY) registry.py --home quick --out results/quick deploy --target quick/deploy
+	$(PY) monitor.py evaluate --model-dir quick/deploy --out results/quick --limit 20 --trials 100
+	$(PY) loadtest.py --spawn quick/deploy --out results/quick --limit 16
 image:
 	docker build -t site-safety .
 up:

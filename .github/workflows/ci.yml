@@ -40,11 +40,19 @@ jobs:
       - name: Smoke test the container with a tiny random model
         run: |
           python -m sitesafety.tiny "$RUNNER_TEMP/model"
-          chmod -R a+rX "$RUNNER_TEMP/model"
-          docker run -d --name svc -p 127.0.0.1:8000:8000 -v "$RUNNER_TEMP/model:/models:ro" site-safety:ci
+          python tests/deploy_tiny.py "$RUNNER_TEMP/model" 1 "$RUNNER_TEMP/deploy"
+          chmod -R a+rX "$RUNNER_TEMP/deploy"
+          docker run -d --name svc -p 127.0.0.1:8000:8000 -v "$RUNNER_TEMP/deploy:/models:ro" site-safety:ci
           timeout 90 sh -c 'until [ "$(docker inspect -f "{{.State.Health.Status}}" svc)" = healthy ]; do sleep 3; done'
+          curl --fail-with-body http://127.0.0.1:8000/version | grep '"version":"1"'
           python -c "from PIL import Image; Image.new('RGB', (320, 240)).save('sample.png')"
           curl --fail-with-body -H "Content-Type: image/png" --data-binary @sample.png http://127.0.0.1:8000/check
           curl --fail-with-body http://127.0.0.1:8000/metrics | grep sitesafety_requests_total
+      - name: Deploy a second version and restart
+        run: |
+          python tests/deploy_tiny.py "$RUNNER_TEMP/model" 2 "$RUNNER_TEMP/deploy"
+          chmod -R a+rX "$RUNNER_TEMP/deploy"
+          docker restart svc
+          timeout 90 sh -c 'until curl -sf http://127.0.0.1:8000/version | grep "\"version\":\"2\""; do sleep 3; done'
       - if: failure()
         run: docker logs svc
