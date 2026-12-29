@@ -1,6 +1,7 @@
 """A model folder: model.onnx (or PyTorch weights) plus optional release.json and drift_reference.json."""
 import hashlib
 import json
+import os
 from pathlib import Path
 
 THRESHOLD = 0.4   # chosen on development images when the detector was trained
@@ -18,9 +19,20 @@ def read_json(path, default=None):
     return json.loads(Path(path).read_text()) if Path(path).exists() else default
 
 
+def write_text(path, text):
+    """Write next to the file, then swap it in, so a reader sees the old text or the new text and never half of it."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fresh = path.with_name(path.name + ".tmp")
+    with open(fresh, "w") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(fresh, path)
+
+
 def write_json(path, value):
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(value, indent=1))
+    write_text(path, json.dumps(value, indent=1))
 
 
 def open_release(folder):
