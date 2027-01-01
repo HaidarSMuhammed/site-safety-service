@@ -107,7 +107,7 @@ def check(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("command", choices=["evaluate", "check"])
-    ap.add_argument("--model-dir", default="deploy/champion")
+    ap.add_argument("--model-dir", default="deploy")
     ap.add_argument("--out", default="results")
     ap.add_argument("--log", default="service.log")
     ap.add_argument("--window", type=int, default=50)

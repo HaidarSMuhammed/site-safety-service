@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import gate
+from .deploy import install
 from .release import read_json, write_json
 
 NAME, ALIAS = "site-safety", "champion"
@@ -93,18 +94,13 @@ class Registry:
         self._log("rollback", version=previous, against=str(current))
         return previous
 
-    def deploy(self, target="deploy/champion"):
-        """Write the champion to the folder the service mounts. Restart the service to load it."""
+    def deploy(self, target="deploy"):
+        """Make the champion the live version in the folder the service mounts. Restart the service to load it."""
         version = self.champion()
         if version is None:
             raise ValueError("there is no champion to deploy")
-        target = Path(target)
-        fresh = target.with_name(target.name + ".new")
-        shutil.rmtree(fresh, ignore_errors=True)
-        self.fetch(version, fresh)
-        write_json(fresh / "release.json", {**read_json(fresh / "release.json"), "version": str(version)})
-        shutil.rmtree(target, ignore_errors=True)
-        fresh.rename(target)
+        digest = self.client.get_model_version(NAME, str(version)).tags["sha256"]
+        install(self.fetch, version, digest, target)
         self._log("deploy", version=str(version))
         return str(version)
 

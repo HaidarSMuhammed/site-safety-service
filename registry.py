@@ -51,7 +51,7 @@ def main():
     sub.add_parser("promote").add_argument("version")
     sub.add_parser("rollback")
     sub.add_parser("status")
-    sub.add_parser("deploy").add_argument("--target", default="deploy/champion")
+    sub.add_parser("deploy").add_argument("--target", default="deploy")
     a = ap.parse_args()
     registry = Registry(a.home, Path(a.out) / "registry.json")
 

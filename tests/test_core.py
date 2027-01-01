@@ -165,3 +165,16 @@ def test_alarm_rates_need_a_reference_from_the_same_source():
     assert alarm_rates(clean, changed, 40, 40)["alarm_rate"] == 1
     assert alarm_rates(clean, clean, 40, 40, reference=other_source)["alarm_rate"] == 1
     assert alarm_rates(clean, changed, 40, 40, share=0.0) == alarm_rates(clean, clean, 40, 40)
+
+
+def test_an_interrupted_write_keeps_the_old_file(tmp_path, monkeypatch):
+    path = tmp_path / "registry.json"
+    write_json(path, ["first"])
+
+    def killed(*_):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr("sitesafety.release.os.replace", killed)
+    with pytest.raises(KeyboardInterrupt):
+        write_json(path, ["first", "second"])
+    assert read_json(path) == ["first"]
